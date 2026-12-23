@@ -1,0 +1,757 @@
+:root {
+  --bg: #090b16;
+  --panel: #141827;
+  --surface: #1d2235;
+  --border: #30364c;
+  --accent: #9475ff;
+  --text: #f4f3ff;
+  --muted: #a1a7c0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  padding: 20px;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(ellipse at 15% 20%, #33205c 0%, transparent 45%),
+    radial-gradient(ellipse at 90% 80%, #123c50 0%, transparent 40%),
+    var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Main chat window */
+
+.chat-app {
+  width: min(100%, 760px);
+  height: min(850px, 92dvh);
+  background: rgba(20, 24, 39, 0.94);
+  border: 1px solid var(--border);
+  border-radius: 26px;
+  box-shadow:
+    0 24px 80px #0007,
+    0 0 45px #7950ff15;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Header */
+
+header {
+  padding: 22px 26px;
+  background: linear-gradient(120deg, #24213e, #181d30);
+  border-bottom: 1px solid var(--border);
+}
+
+header h1 {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 750;
+  letter-spacing: -1px;
+  color: #c0adff;
+}
+
+header p {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* Chat header layout */
+
+#chat-app > header {
+  position: relative;
+  padding-right: 110px;
+}
+
+#logout {
+  position: absolute;
+  right: 20px;
+  top: 24px;
+  padding: 9px 15px;
+  background: #ffffff0b;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* Inputs */
+
+input {
+  width: 100%;
+  min-width: 0;
+  padding: 13px 15px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #111522;
+  color: var(--text);
+  font: inherit;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input::placeholder {
+  color: #858ca6;
+}
+
+input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px #9475ff25;
+}
+
+input[readonly] {
+  color: #b5a5ff;
+  font-family: Consolas, monospace;
+  font-size: 13px;
+}
+
+/* Buttons */
+
+button {
+  border: none;
+  border-radius: 12px;
+  padding: 12px 19px;
+  font: inherit;
+  font-weight: 600;
+  color: white;
+  background: linear-gradient(135deg, #8054f6, #a16bff);
+  cursor: pointer;
+  transition: filter 0.2s, box-shadow 0.2s;
+}
+
+button:hover {
+  filter: brightness(1.15);
+}
+
+button:focus-visible {
+  outline: 2px solid #c0adff;
+  outline-offset: 3px;
+}
+
+/* Room controls */
+
+#room-controls {
+  padding: 16px 22px;
+  background: #181d2e;
+  border-bottom: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 9px;
+}
+
+#room-controls p {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+#room-controls p,
+#my-id {
+  grid-column: 1 / -1;
+}
+
+#room-status:empty {
+  display: none;
+}
+
+/* Messages area */
+
+#chat {
+  flex: 1;
+  min-height: 80px;
+  padding: 22px;
+  overflow-y: auto;
+  background:
+    radial-gradient(circle at 1px 1px, #ffffff0b 1px, transparent 0)
+    0 0 / 20px 20px,
+    #111522;
+  scrollbar-width: thin;
+  scrollbar-color: #424761 transparent;
+}
+
+/* Message bubbles */
+
+.message {
+  display: block;
+  width: fit-content;
+  max-width: 85%;
+  padding: 13px 17px;
+  margin: 0 0 12px;
+  border-radius: 18px 18px 18px 4px;
+  background: #282e43;
+  border: 1px solid #363d55;
+  color: #e5e6f5;
+  text-align: left;
+  font-family: Consolas, monospace;
+  font-size: 14px;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+  user-select: none;
+  touch-action: pan-y;
+}
+
+.message:active {
+  border-color: #b9a3ff;
+  box-shadow: 0 0 16px #9475ff30;
+}
+
+.my-message {
+  margin-left: auto;
+  border-radius: 18px 18px 4px 18px;
+  background: linear-gradient(135deg, #57369d, #7248c3);
+  border-color: #8b65dc;
+  color: white;
+}
+
+/* Send bar */
+
+#message-form {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 20px;
+  border-top: 1px solid var(--border);
+  background: var(--panel);
+}
+
+#message-input {
+  flex: 1;
+  border-radius: 16px;
+}
+
+/* Login screen */
+
+#auth-screen {
+  max-width: 400px;
+  height: auto;
+}
+
+#auth-screen header {
+  text-align: center;
+  padding: 30px 20px;
+}
+
+#auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+}
+
+#auth-error {
+  color: #ff9da9;
+  font-size: 13px;
+  margin: 0;
+}
+
+#signup {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: #c0adff;
+}
+
+/* Mobile layout */
+
+@media (max-width: 600px) {
+  body {
+    padding: 0;
+  }
+
+  .chat-app {
+    height: 100dvh;
+    border-radius: 0;
+    border: none;
+  }
+
+  #auth-screen {
+    height: auto;
+    width: 92%;
+    border-radius: 22px;
+  }
+
+  #room-controls {
+    grid-template-columns: 1fr;
+    padding: 12px 16px;
+  }
+
+  header {
+    padding: 16px;
+  }
+
+  #chat {
+    padding: 15px;
+  }
+
+  #message-form {
+    padding: 12px;
+  }
+}
+/* Holdly Brown Theme */
+
+:root {
+  --bg: #17100d;
+  --panel: #261b16;
+  --surface: #35261e;
+  --border: #503a2e;
+  --accent: #c89163;
+  --text: #fff1e3;
+  --muted: #c3a58f;
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 15% 20%, #55321f, transparent 45%),
+    radial-gradient(ellipse at 90% 80%, #38261c, transparent 40%),
+    var(--bg);
+}
+
+.chat-app {
+  background: var(--panel);
+  border-color: var(--border);
+  box-shadow: 0 24px 80px #0008, 0 0 40px #b8793920;
+}
+
+header {
+  background: linear-gradient(120deg, #493022, #2b1d16);
+  border-color: var(--border);
+}
+
+header h1 {
+  color: #e8b78b;
+}
+
+header p {
+  color: var(--muted);
+}
+
+input {
+  background: #211610;
+  color: var(--text);
+  border-color: var(--border);
+}
+
+input::placeholder {
+  color: #ad8f79;
+}
+
+input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px #c8916333;
+}
+
+input[readonly] {
+  color: #e8b78b;
+}
+
+button {
+  background: linear-gradient(135deg, #925932, #ba8050);
+  color: #fff5eb;
+}
+
+#logout,
+#signup {
+  background: #39271d;
+  border-color: var(--border);
+  color: #e8b78b;
+}
+
+#room-controls {
+  background: #302118;
+  border-color: var(--border);
+}
+
+#chat {
+  background:
+    radial-gradient(circle at 1px 1px, #e8b78b12 1px, transparent 0)
+    0 0 / 20px 20px,
+    #201610;
+}
+
+.message {
+  background: #3d2b20;
+  color: #f5dfcb;
+  border-color: #594031;
+}
+
+.my-message {
+  background: linear-gradient(135deg, #754525, #98603a);
+  border-color: #ad7851;
+  color: #fff5eb;
+}
+
+#message-form {
+  background: var(--panel);
+  border-color: var(--border);
+}
+
+button:focus-visible {
+  outline-color: var(--accent);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: "Segoe UI", sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -1.5px;
+  color: #f3cfaa;
+}
+
+.brand-logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  box-shadow: 0 4px 14px #0004;
+}
+
+#auth-screen .brand {
+  justify-content: center;
+}
+/* Modern Holdly chat */
+
+#chat {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 24px;
+}
+
+/* Received messages */
+
+.message {
+  align-self: flex-start;
+  width: fit-content;
+  max-width: 78%;
+  margin: 0;
+  padding: 14px 18px;
+
+  background: linear-gradient(
+    145deg,
+    #493125,
+    #352219
+  );
+
+  border: 1px solid #684633;
+  border-radius: 20px 20px 20px 5px;
+
+  color: #f8e3cf;
+  font-family: Consolas, monospace;
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: left;
+
+  box-shadow: 0 3px 8px #0003;
+  transition: box-shadow 0.2s, border-color 0.2s;
+}
+
+/* Your messages */
+
+.message.my-message {
+  align-self: flex-end;
+  margin: 0;
+
+  background: linear-gradient(
+    135deg,
+    #a36b42,
+    #754525
+  );
+
+  border: 1px solid #bd895f;
+  border-radius: 20px 20px 5px 20px;
+  color: #fff1e3;
+}
+
+/* Hold feedback */
+
+.message:hover {
+  filter: none;
+  border-color: #c89163;
+}
+
+.message:active {
+  box-shadow: 0 0 14px #c8916355;
+}
+
+.message:focus-visible {
+  outline: 2px solid #e8b78b;
+  outline-offset: 3px;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  #chat {
+    padding: 16px;
+    gap: 10px;
+  }
+
+  .message {
+    max-width: 85%;
+    padding: 12px 15px;
+  }
+}
+#saved-chats {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 22px;
+  background: #302118;
+  border-bottom: 1px solid #503a2e;
+}
+
+#saved-chats label {
+  color: #c3a58f;
+  font-size: 13px;
+}
+
+#chat-select {
+  padding: 12px;
+  border: 1px solid #503a2e;
+  border-radius: 12px;
+  background: #211610;
+  color: #fff1e3;
+  font: inherit;
+  cursor: pointer;
+}
+#profile-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 22px;
+  background: #302118;
+  border-bottom: 1px solid #503a2e;
+}
+
+#profile-controls label,
+#profile-status {
+  color: #c3a58f;
+  font-size: 13px;
+}
+
+#profile-status {
+  margin: 0;
+}
+.settings-section {
+  background: #302118;
+  border-bottom: 1px solid #503a2e;
+}
+
+.settings-section summary {
+  padding: 12px 22px;
+  color: #e8b78b;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.settings-section summary:hover {
+  background: #39271d;
+}
+
+#saved-chats {
+  padding: 12px 22px;
+}
+
+#chat-app > header {
+  flex-shrink: 0;
+}
+
+#chat {
+  min-height: 100px;
+}
+/* Wrapped chocolate */
+
+.message,
+.message.my-message {
+  position: relative;
+  padding: 15px 28px;
+  border: none;
+  border-radius: 3px;
+
+  background: linear-gradient(
+    160deg,
+    #a66bf2 0%,
+    #773ac3 25%,
+    #54219b 55%,
+    #793bc5 80%,
+    #9a5cde 100%
+  );
+
+  color: #fff0ff;
+  font-family: Consolas, monospace;
+  font-size: 14px;
+  text-shadow: 0 1px 3px #32105c;
+
+  /* Zigzag edges */
+  clip-path: polygon(
+    6px 0,
+    calc(100% - 6px) 0,
+    100% 10%,
+    calc(100% - 6px) 20%,
+    100% 30%,
+    calc(100% - 6px) 40%,
+    100% 50%,
+    calc(100% - 6px) 60%,
+    100% 70%,
+    calc(100% - 6px) 80%,
+    100% 90%,
+    calc(100% - 6px) 100%,
+    6px 100%,
+    0 90%,
+    6px 80%,
+    0 70%,
+    6px 60%,
+    0 50%,
+    6px 40%,
+    0 30%,
+    6px 20%,
+    0 10%
+  );
+}
+
+/* Foil seals */
+
+.message::before,
+.message::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 12px;
+
+  background: repeating-linear-gradient(
+    90deg,
+    #482078 0px,
+    #a36adc 2px,
+    #66329e 4px
+  );
+
+  pointer-events: none;
+}
+
+.message::before {
+  left: 0;
+}
+
+.message::after {
+  right: 0;
+}
+
+/* Unwrapped dark chocolate */
+
+.message.is-revealed,
+.message.my-message.is-revealed {
+  clip-path: none;
+  border-radius: 8px;
+  padding: 17px 21px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #ffffff12,
+      transparent 35%,
+      #00000025
+    ),
+    repeating-linear-gradient(
+      90deg,
+      #4b291c 0px,
+      #4b291c 32px,
+      #291309 34px,
+      #633a26 37px
+    );
+
+  border: 1px solid #754731;
+
+  color: #ffe8ce;
+  font-family: "Segoe UI", sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  text-shadow: 1px 1px 2px #241108;
+
+  box-shadow:
+    inset 2px 2px 4px #94624477,
+    inset -3px -4px 5px #1d0c0688,
+    0 3px 8px #0005;
+}
+
+/* Remove foil while unwrapped */
+
+.message.is-revealed::before,
+.message.is-revealed::after {
+  display: none;
+}
+/* Dark chocolate with torn violet wrapper */
+
+.message.is-revealed,
+.message.my-message.is-revealed {
+  position: relative;
+  overflow: hidden;
+  clip-path: none;
+
+  padding: 16px 38px 16px 20px;
+  border-radius: 8px;
+  border: 1px solid #805039;
+
+  background: linear-gradient(
+    135deg,
+    #57301f,
+    #351b10
+  );
+
+  color: #ffe8cf;
+  font-family: "Segoe UI", sans-serif;
+
+  box-shadow:
+    inset 2px 2px 4px #a56b4555,
+    0 4px 10px #0005;
+}
+
+/* Hide the original wrapper edges */
+
+.message.is-revealed::before {
+  display: none;
+}
+
+/* Torn violet foil remaining on the right */
+
+.message.is-revealed::after {
+  content: "";
+  display: block;
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+
+  width: 24px;
+
+  background: linear-gradient(
+    120deg,
+    #c084fc,
+    #8b35d1 35%,
+    #572096 65%,
+    #a855f7
+  );
+
+  clip-path: polygon(
+    30% 0%, 100% 0%,
+    100% 100%, 20% 100%,
+    40% 85%, 0% 72%,
+    35% 58%, 5% 43%,
+    40% 28%, 10% 14%
+  );
+
+  pointer-events: none;
+}
